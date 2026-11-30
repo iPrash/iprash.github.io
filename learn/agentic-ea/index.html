@@ -1786,7 +1786,7 @@ Change log:</code></pre>
 <tr><td>Market structure adds steps</td><td>Subscription placement, lead and follow, written and signed lines.</td><td>Model these as explicit branches and states. See <a href="#ip-market">J8</a>.</td></tr>
 <tr><td>Regulators, auditors and the market ask "why?"</td><td>Model risk, conduct and data rules apply. The firm must show how each outcome was reached.</td><td>Evidence and lineage on every output; versioned prompts and models; evaluation before release.</td></tr>
 </table></div>
-<div class="box say"><b class="lbl">Say this</b>"Insurance gives agents long-running work, untrusted inputs, exact numbers and decisions with legal weight. So the agents prepare and recommend, the engines calculate, the workflow keeps the state and the underwriter decides."</div>
+<div class="box say"><b class="lbl">Say this</b>"Insurance gives agents long-running work, untrusted inputs, exact numbers and decisions with legal weight. So the agents prepare and recommend, the engines calculate, the workflow keeps the state and the underwriter decides. Accountability stays with the underwriter; the agents take on the work."</div>
 </article>
 
 <article class="card" id="ip-principles">
@@ -1795,10 +1795,10 @@ Change log:</code></pre>
 <p>Use these as the review test for any agentic design in underwriting, claims or risk. The right column is the smell (the sign in a design that a principle is broken).</p>
 <div class="tbl"><table>
 <tr><th>#</th><th>Principle</th><th>What it means</th><th>Smell</th></tr>
-<tr><td>1</td><td>Variation lives in configuration</td><td>Stages, states and human decision points are common. Region and class differences sit in rules, question sets, prompts and worker agents.</td><td>A separate end-to-end flow per region "because they work differently"</td></tr>
+<tr><td>1</td><td>Variation lives in configuration</td><td>Stages, states and human decision points are common. Region, class and segment differences sit in rules, question sets, compliance steps, prompts and worker agents. The agent identifies the segment (wholesale or retail, for example) and then applies that segment&#x27;s context.</td><td>A separate end-to-end flow per region "because they work differently"</td></tr>
 <tr><td>2</td><td>Use the lowest rung that works</td><td>Code, then rules, then <abbr title="Machine Learning: models that learn patterns from data.">ML</abbr>, then an <abbr title="Large Language Model: an AI model trained on large text corpora to understand and generate language.">LLM</abbr> with a confidence score, then a person. See <a href="#t-ladder">D1</a>.</td><td>An <abbr title="Large Language Model: an AI model trained on large text corpora to understand and generate language.">LLM</abbr> call for a lookup, a sum or a fixed decision table</td></tr>
 <tr><td>3</td><td>The workflow engine owns state</td><td>A durable state machine sequences stages, waits, retries and records every step.</td><td>Agents decide "what happens next" from chat history</td></tr>
-<tr><td>4</td><td>People decide where authority sits</td><td>Triage, coverage, price, line and bind need a named colleague. Authority limits are enforced in code.</td><td>Authority rules written into a prompt</td></tr>
+<tr><td>4</td><td>Underwriters stay accountable; agents take on the work</td><td>Triage, coverage, price, line and bind need a named colleague. Agents take on the reading, checking, enriching and drafting. Authority limits are enforced in code.</td><td>Authority rules written into a prompt</td></tr>
 <tr><td>5</td><td>No direct writes to a system of record</td><td>Agents call business tools ("create quote", "bind policy") through a gateway. Only adapters know the core system.</td><td>An agent with database credentials for the policy system</td></tr>
 <tr><td>6</td><td>One canonical data model</td><td>Submission, exposure, quote and policy objects are defined once and shared, aligned to market standards.</td><td>Each agent keeps its own copy of the risk</td></tr>
 <tr><td>7</td><td>Every output carries its evidence</td><td>Inputs, sources, rules, model and prompt versions and a confidence score travel with each value and recommendation.</td><td>"The model said so" in a review meeting</td></tr>
@@ -1867,7 +1867,7 @@ Change log:</code></pre>
 <tr><td>Triage</td><td>Appetite, eligibility, priority, route</td><td>Rules and scoring</td><td>Underwriter confirms triage</td><td>Rules engine, workspace</td></tr>
 <tr><td>Exposure and cat</td><td>Clean the schedule of values; geocode; enrich hazard; package for cat modelling</td><td>Code and rules; <abbr title="Large Language Model: an AI model trained on large text corpora to understand and generate language.">LLM</abbr> for messy headers</td><td>Defaults applied; model results accepted</td><td>Geocoders, hazard data, cat models</td></tr>
 <tr><td>Structure and price</td><td>Structure layers and limits; call rating engines per class; build options; draft rationale</td><td>Engines; <abbr title="Large Language Model: an AI model trained on large text corpora to understand and generate language.">LLM</abbr> for rationale</td><td>Quote approval</td><td>Rating engines, cat models, policy history</td></tr>
-<tr><td>Quote and place</td><td>Assemble quote documents; follow-market terms check; match signed line</td><td>Templates; <abbr title="Large Language Model: an AI model trained on large text corpora to understand and generate language.">LLM</abbr> for documents</td><td>Line decision; line confirmation</td><td>Document generation, clause library</td></tr>
+<tr><td>Quote and place</td><td>Wholesale: record our terms and line and check the broker&#x27;s slip. Retail: assemble quote documents. Then match the signed line</td><td>Templates; <abbr title="Large Language Model: an AI model trained on large text corpora to understand and generate language.">LLM</abbr> for documents</td><td>Line decision; line confirmation</td><td>Document generation, clause library</td></tr>
 <tr><td>Bind and issue</td><td>Build sections and references; write contract record; issue documents</td><td>Code and rules</td><td>Bind approval</td><td>Policy admin, billing, e-signature</td></tr>
 <tr><td>Renewal</td><td>Pre-fill from policy and claims; portfolio health check; chase updated data</td><td>Tools plus <abbr title="Large Language Model: an AI model trained on large text corpora to understand and generate language.">LLM</abbr> summary</td><td>Renew, re-price or decline</td><td>Policy, claims and portfolio data</td></tr>
 </table></div>
@@ -1955,13 +1955,14 @@ Change log:</code></pre>
 <p>In a subscription market, several insurers share one risk. The basics are in <a href="#d-london">A2</a> and <a href="#d-bind">A9</a>. Here is what changes for the agents.</p>
 <div class="tbl"><table>
 <tr><th>Situation</th><th>What the agents do</th><th>What the underwriter decides</th></tr>
-<tr><td>We lead</td><td>Full analysis: exposure, cat model, structure, price, terms, quote documents with the written line</td><td>Terms, price and line</td></tr>
-<tr><td>We follow</td><td>Extract the lead's terms from the slip; price our share on the same structure; report an adequacy ratio (lead premium divided by our technical premium); check appetite and accumulation</td><td>Whether to follow and at what line</td></tr>
+<tr><td>We lead</td><td>Full analysis: exposure, cat model, structure, price. Draft our terms and any clauses we write ourselves. The broker puts them on the slip with our written line</td><td>Terms, price and line</td></tr>
+<tr><td>We follow</td><td>Extract the lead's terms from the slip (we accept or decline them; we do not reset them); price our share on the same structure; report an adequacy ratio (lead premium divided by our technical premium); check appetite and accumulation</td><td>Whether to follow and at what line</td></tr>
 <tr><td>Firm order received</td><td>Move the state; start the bind preparation</td><td>None at this point</td></tr>
 <tr><td>Signed line advice arrives</td><td>Match it to the quote and firm order; flag any change in line or terms; apply signing down</td><td>Confirm the signed line; send material changes back to pricing</td></tr>
 <tr><td>Bind</td><td>Book at the signed share; write the contract data record</td><td>Bind approval</td></tr>
 </table></div>
 <div class="box gotcha"><b class="lbl">Watch for</b>Designs drawn only for the lead case. In many London portfolios a large share of lines are follow lines, and the follow branch needs its own agent work and decision point.</div>
+<div class="box gotcha"><b class="lbl">Watch the word "quote"</b>In wholesale subscription business the broker builds the slip and takes it round the market. Underwriters commit by stamping a line. They do not "generate a quote". Quote generation belongs to retail and to some company-market classes. An agent called "quote generation" will lose a wholesale audience in the first minute. Say "our terms and line", and keep the quote-document agent for the segments where the insurer writes the documents.</div>
 </article>
 
 <article class="card" id="ip-data">
@@ -2058,6 +2059,7 @@ Change log:</code></pre>
 <p>Use this when someone hands you an agent list or an architecture deck. It finds most problems in an hour.</p>
 <div class="tbl"><table>
 <tr><th>Check</th><th>Question</th></tr>
+<tr><td>Scope</td><td>Does the first page say which business it serves: wholesale or retail, Lloyd&#x27;s or company market, lead or follow? Leaders ask this first. If the view covers all segments, say so and say where the segment detail will come.</td></tr>
 <tr><td>Process first</td><td>Does every agent map to a step in the agreed process? Is any process step left without an owner?</td></tr>
 <tr><td>Agent or tool</td><td>Which "agents" make no model call? Reclassify them as tools (<a href="#ip-split">J5</a>).</td></tr>
 <tr><td>Rung</td><td>Is the highest rung recorded for each agent, with the confidence signal and threshold?</td></tr>
