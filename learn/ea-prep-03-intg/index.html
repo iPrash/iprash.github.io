@@ -511,7 +511,7 @@ svg.d text.s{font-size:11px;fill:var(--muted)}
 <!-- ============ SOLUTION ============ -->
 <section id="solution">
 <h2 class="part">S. Solution options for order sync</h2>
-<p class="part-sub">Eleven cards. These are well-known distributed-systems patterns applied to their order lifecycle. Some the team already uses. Present the rest as options to test with the team and the other systems. The client's architect decides.</p>
+<p class="part-sub">Twelve cards. These are well-known distributed-systems patterns applied to their order lifecycle. Some the team already uses. Present the rest as options to test with the team and the other systems. The client's architect decides.</p>
 <nav class="toc">
   <a href="#sol-status"><span>S0</span>Where the team already is</a>
   <a href="#sol-own"><span>S1</span>Ownership handoff</a>
@@ -521,6 +521,7 @@ svg.d text.s{font-size:11px;fill:var(--muted)}
   <a href="#sol-order"><span>S5</span>Ordering, idempotency</a>
   <a href="#sol-reliable"><span>S6</span>Reliable delivery</a>
   <a href="#sol-fifo"><span>S10</span>Per-order FIFO</a>
+  <a href="#sol-rapid"><span>S11</span>Rapid edits</a>
   <a href="#sol-recon"><span>S7</span>Reconciliation</a>
   <a href="#sol-matrix"><span>S8</span>Decision matrix</a>
   <a href="#sol-road"><span>S9</span>Roadmap</a>
@@ -535,6 +536,7 @@ svg.d text.s{font-size:11px;fill:var(--muted)}
 <tr><td>Confirm-then-commit for cancel</td><td><span class="impl">Team has it</span> Synchronous, 5–10 seconds, failure shown at once</td><td><a href="#sol-intent">S3</a></td></tr>
 <tr><td>Ordered status updates</td><td><span class="impl">Team has it</span> Sequence number and event time; late updates logged as failures</td><td><a href="#sol-order">S5</a></td></tr>
 <tr><td>Per-order <abbr title="First In, First Out: messages are delivered in the order they were sent.">FIFO</abbr> across the chain</td><td><span class="impl">Rolling out</span> Queues partitioned by location group; Service Bus sessions keyed by order</td><td><a href="#sol-fifo">S10</a></td></tr>
+<tr><td>Rapid edits during and after submit</td><td><b>Open.</b> Changes made in quick succession are not always registered</td><td><a href="#sol-rapid">S11</a></td></tr>
 <tr><td>Allowed actions per stage</td><td><b>Partly.</b> Rules exist (no cancel after pick; ship-method changes allowed while picking). Not yet one shared table across systems</td><td><a href="#sol-sm">S2</a></td></tr>
 <tr><td>Retries</td><td><b>Partly.</b> Three retries in the Azure Function, then stop</td><td><a href="#sol-reliable">S6</a></td></tr>
 <tr><td>One owner of status per stage</td><td><b>Open.</b> Each system keeps and acts on its own status</td><td><a href="#sol-own">S1</a></td></tr>
@@ -736,10 +738,41 @@ svg.d text.s{font-size:11px;fill:var(--muted)}
   <li>Which time drives the "older message" check: the source event time, or a time stamped by the integration layer?</li>
   <li>What happens to a message that is still out of order: park and retry, apply it because it must be applied, or reject it?</li>
   <li>Partitioning by business groups invites more splits later. A hash of the order key into a fixed number of partitions keeps the design stable as locations grow.</li>
-  <li>How is the change tested: volume, mixed line types, and the warehouse sending pick, pack and ship in bulk?</li>
+  <li>How is the change tested: volume, mixed line types, and the warehouse sending pick, pack and ship in bulk? Test the failure path on purpose: pause the consumers to build a backlog, and send messages out of order.</li>
+  <li>A message that never arrives is silent. If the receiver only rejects older messages, nothing notices the gap, and reports such as time from submit to ship are skewed. A gap check or a reconciliation report closes this.</li>
+  <li>Look end to end. A fix on the hop into the <abbr title="Customer Relationship Management: the system for accounts, opportunities, quotes and service cases.">CRM</abbr> does not keep the <abbr title="Order Management System: captures, splits, sources and tracks orders through fulfilment.">OMS</abbr> and the warehouse, or the <abbr title="Order Management System: captures, splits, sources and tracks orders through fulfilment.">OMS</abbr> and the <abbr title="Enterprise Resource Planning: the system for finance, supply chain, orders and invoicing.">ERP</abbr>, in step. Ask each team how they keep the order on their hop.</li>
 </ul></div>
 <div class="box say"><b class="lbl">Say this</b>"Sessions are the right tool for keeping each order in sequence. The order has to be right before messages reach Service Bus, though. If release and create still travel different paths, sessions will keep the wrong order faithfully. And I'd never drop a late shipment, invoice or hold: park it and apply it, or raise it to a person."</div>
 <p class="src">Sources: [P] <a href="https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-sessions" target="_blank" rel="noopener noreferrer">Service Bus message sessions</a>; [P] <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/sequential-convoy" target="_blank" rel="noopener noreferrer">Sequential Convoy pattern</a>; [P] <a href="https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-service-bus-trigger" target="_blank" rel="noopener noreferrer">Azure Functions Service Bus trigger</a>; [P] <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers" target="_blank" rel="noopener noreferrer">Competing Consumers pattern</a>. Checked 23 Nov 2026.</p>
+</article>
+
+<article class="card" id="sol-rapid">
+<span class="tag"><span class="core">Core</span> · S11</span>
+<h3>Rapid edits during and after submit</h3>
+<p>A user changes a quantity or a price, and the form calls a pricing service that takes a few seconds. If the user edits again, or closes the form, before the reply comes back, the reply lands on a form that has moved on. The same problem has a second version after submit: the order is still on its way downstream when the user changes it.</p>
+<figure class="arch"><svg viewBox="0 0 760 256" class="d" role="img" aria-label="Race in the form: request A for quantity 100, then request B for quantity 50. Reply B arrives first, then the late reply A overwrites the form with the price for 100.">
+  <rect x="120" y="16" width="160" height="36" rx="8"/><text x="200" y="39" class="t">Form</text>
+  <rect x="480" y="16" width="160" height="36" rx="8"/><text x="560" y="39" class="t">Pricing service</text>
+  <line x1="200" y1="52" x2="200" y2="240"/><line x1="560" y1="52" x2="560" y2="240"/>
+  <line x1="200" y1="76" x2="560" y2="96"/><text x="380" y="72" class="s h">1. quantity 100: request A</text>
+  <line x1="200" y1="116" x2="560" y2="136"/><text x="380" y="112" class="s h">2. quantity 50: request B</text>
+  <line x1="560" y1="152" x2="200" y2="172"/><text x="380" y="148" class="s h">3. reply B: price for 50</text>
+  <line x1="560" y1="196" x2="200" y2="226" class="thick"/><text x="380" y="194" class="s h">4. late reply A: price for 100 overwrites it</text>
+</svg><figcaption>Without a tag on each request, the older reply can land last and win.</figcaption></figure>
+<div class="tbl"><table>
+<tr><th>Where it breaks</th><th>What goes wrong</th><th>Patterns</th></tr>
+<tr><td>In the form</td><td>An older reply overwrites newer values. Closing the form loses the reply</td><td>Tag each request and apply only the latest reply; lock or flag the field while a price is pending; debounce quick edits (wait for a pause, then make one call); warn before closing with a call in flight</td></tr>
+<tr><td>At save</td><td>The saved price depends on a late browser reply</td><td>Check or recalculate the price on the server at save or submit; optimistic concurrency (a row version check, so a stale save is refused)</td></tr>
+<tr><td>After submit</td><td>A change overtakes its submit. The downstream system sees a change for an order it does not have yet, or for a line it has already released</td><td>A "submitting" state until downstream confirms; one queue per order for outbound changes; a version number on every change; allowed actions per stage (<a href="#sol-sm">S2</a>)</td></tr>
+<tr><td>Feedback</td><td>A change fails and nobody knows</td><td>Report rejected changes back to the user; an exceptions view (<a href="#sol-recon">S7</a>)</td></tr>
+</table></div>
+<div class="box gotcha"><b class="lbl">Gotchas</b><ul>
+  <li>Auto-save makes it worse: more saves mean more overlapping calls. Fix the race before any automatic save or submit comes back.</li>
+  <li>Submit often starts more work, such as a tax call and the hand-off downstream. Check what runs on submit, and in what order.</li>
+  <li>A fix in the form does not stop a change reaching the downstream system out of order. Look at both halves.</li>
+</ul></div>
+<div class="box say"><b class="lbl">Say this</b>"There may be two races here: one in the form before save, and one after submit while the order is still in flight. The first usually has a small fix, applying only the latest reply and flagging the field while a price is pending. The second is the sequencing problem in the other direction, so a change must not overtake its submit. And whichever we fix, the user should see when a change did not go through."</div>
+<p class="src">Sources: [P] <a href="https://learn.microsoft.com/en-us/power-apps/developer/data-platform/optimistic-concurrency" target="_blank" rel="noopener noreferrer">Dataverse optimistic concurrency</a>; [P] <a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortController" target="_blank" rel="noopener noreferrer">AbortController: cancel a superseded request</a>. Checked 30 Nov 2026.</p>
 </article>
 
 <article class="card" id="sol-recon">

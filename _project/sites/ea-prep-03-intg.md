@@ -32,6 +32,8 @@ Acronyms: `_glossary.json` overrides USD and MQ and excludes S3, which is a card
 
 **Updated 23 Nov 2026** after the first architecture walkthrough. New card `sol-fifo` (S10, per-order FIFO across the integration chain: per-type queues reorder messages; partition-by-key topologies; Service Bus sessions; "sessions cannot repair order reversed upstream"; must-apply messages). H5 in `pr-root`, a row in `pr-tried` and a row in `sol-status` updated to match. The provenance label WALKTHROUGH is in the global `_ignore`. Still no client names, numbers, dates or queue names on the page.
 
+**Updated 30 Nov 2026.** New card `sol-rapid` (S11, rapid edits during and after submit: the stale-reply race in the form, the change that overtakes its submit, patterns, gotchas). Three bullets added to the S10 gotcha box (test the failure path on purpose; a missing message is silent; look end to end across every hop). A row added to `sol-status`. The cloud fragment workspace used to assemble this page no longer exists, so edit `index.html` directly (it is hand-written), then run `--acronyms-fix`.
+
 ## Why it exists
 
 Prash has deep MuleSoft and integration experience, no hands-on Dynamics 365, ERP or supply chain experience. The page positions him as the cross-system architect working with the client's Dynamics specialists, and prepares him to discuss the order-sync problem credibly.
