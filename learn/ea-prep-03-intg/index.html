@@ -766,6 +766,16 @@ svg.d text.s{font-size:11px;fill:var(--muted)}
 <tr><td>After submit</td><td>A change overtakes its submit. The downstream system sees a change for an order it does not have yet, or for a line it has already released</td><td>A "submitting" state until downstream confirms; one queue per order for outbound changes; a version number on every change; allowed actions per stage (<a href="#sol-sm">S2</a>)</td></tr>
 <tr><td>Feedback</td><td>A change fails and nobody knows</td><td>Report rejected changes back to the user; an exceptions view (<a href="#sol-recon">S7</a>)</td></tr>
 </table></div>
+<h4>The yes-or-no flag trap</h4>
+<p>A common design marks a line "needs sending" with a yes-or-no flag. An edit sets it, and the acknowledgement from downstream clears it. If the user edits again while the first send is still in flight, the flag is already set, so nothing records the edit. The acknowledgement for the older version then clears the flag. The newer change is never sent, and both sides believe they are in step.</p>
+<div class="tbl"><table>
+<tr><th>Fix</th><th>How it works</th></tr>
+<tr><td>A change counter</td><td>Every edit adds 1 to a change number. The sender records the number it sent. A line needs sending whenever its change number is higher than the sent number. The acknowledgement only moves the sent number, so it can never wipe a newer edit</td></tr>
+<tr><td>A concurrency check on the acknowledgement</td><td>The sender updates the line with the row version it read. If a user changed the line in between, the update is refused and the line stays pending</td></tr>
+<tr><td>Save inside submit</td><td>Submit saves the form first and stops if the save fails, so the server never sends a value the user has not saved</td></tr>
+<tr><td>Treat "submitted" as in flight</td><td>A cancel or change to a line that is still being submitted is queued behind the submit. Applied only locally, it lets the queued submit recreate the line downstream</td></tr>
+<tr><td>Compare what downstream stored</td><td>The acknowledgement echoes the key values, such as quantity and price. Any mismatch goes to an exceptions view</td></tr>
+</table></div>
 <div class="box gotcha"><b class="lbl">Gotchas</b><ul>
   <li>Auto-save makes it worse: more saves mean more overlapping calls. Fix the race before any automatic save or submit comes back.</li>
   <li>Submit often starts more work, such as a tax call and the hand-off downstream. Check what runs on submit, and in what order.</li>
