@@ -1753,7 +1753,7 @@ Change log:</code></pre>
 <!-- ============ PART J INSURANCE DESIGN PRINCIPLES ============ -->
 <section id="insurance">
 <h2 class="part">Part J. Agentic solutions in insurance and risk: design principles for architects</h2>
-<p class="part-sub">Thirteen cards. What changes when you put agents into underwriting and other risk work, and the principles an enterprise architect should hold the design to. Parts D and E show the mechanics. This part gives the rules for judging a design, including one that someone else drew.</p>
+<p class="part-sub">Fourteen cards. What changes when you put agents into underwriting and other risk work, and the principles an enterprise architect should hold the design to. Parts D and E show the mechanics. This part gives the rules for judging a design, including one that someone else drew.</p>
 <nav class="toc">
   <a href="#ip-why"><span>J1 · core</span>Why insurance changes agent design</a>
   <a href="#ip-principles"><span>J2 · core</span>Twelve design principles</a>
@@ -1768,6 +1768,7 @@ Change log:</code></pre>
   <a href="#ip-risk"><span>J11</span>Risks and controls</a>
   <a href="#ip-cost"><span>J12</span>Cost per submission</a>
   <a href="#ip-review"><span>J13</span>Reviewing an agent catalogue</a>
+  <a href="#ip-rules"><span>J14</span>Governing the rules agents apply</a>
 </nav>
 
 <article class="card" id="ip-why">
@@ -1923,6 +1924,15 @@ Change log:</code></pre>
 <tr><td>Parallel across classes, iterative within a class</td><td>Pricing</td><td>Call each class's engine at the same time; within one class, re-run with new parameters to build versions (base, broader limits, restricted cover); store every run</td></tr>
 </table></div>
 <div class="box gotcha"><b class="lbl">Watch for</b>A multi-week process modelled as one agent graph in an agent framework. Agent frameworks are good at minutes of reasoning. A durable workflow service is good at weeks of waiting.</div>
+<h4>Where the true state of a submission lives</h4>
+<p>Expect this question from the client's architects. Answer it in one place:</p>
+<ul>
+  <li><b>The record holds the state.</b> One central submission record holds the true state, versions and lineage of every submission.</li>
+  <li><b>Only the workflow engine changes it.</b> Agents read the state and report results to the engine; they never move a submission on by themselves.</li>
+  <li><b>Agent session state is short-lived.</b> A framework's session memory covers one run of a few minutes. It is never the record of where a submission is.</li>
+  <li><b>Pause and resume.</b> When information is missing (say, the schedule of values for one region), the engine saves the state, asks the broker and ends the run. The reply wakes the workflow, which resumes at the same step. Nothing starts again.</li>
+</ul>
+<div class="box say"><b class="lbl">Say this</b>"The workflow engine owns the state, so two agents never disagree about where a submission is, and a missing document pauses one submission without blocking anything else."</div>
 </article>
 
 <article class="card" id="ip-citl">
@@ -1956,11 +1966,12 @@ Change log:</code></pre>
 <div class="tbl"><table>
 <tr><th>Situation</th><th>What the agents do</th><th>What the underwriter decides</th></tr>
 <tr><td>We lead</td><td>Full analysis: exposure, cat model, structure, price. Draft our terms and any clauses we write ourselves. The broker puts them on the slip with our written line</td><td>Terms, price and line</td></tr>
-<tr><td>We follow</td><td>Extract the lead's terms from the slip (we accept or decline them; we do not reset them); price our share on the same structure; report an adequacy ratio (lead premium divided by our technical premium); check appetite and accumulation</td><td>Whether to follow and at what line</td></tr>
+<tr><td>We follow</td><td>Still run the due diligence: appetite, supported locations, compliance. Extract the lead's terms from the slip (we accept or decline them; we do not reset them); price our share on the same structure; report an adequacy ratio (lead premium divided by our technical premium); check appetite and accumulation</td><td>Whether to follow and at what line</td></tr>
 <tr><td>Firm order received</td><td>Move the state; start the bind preparation</td><td>None at this point</td></tr>
 <tr><td>Signed line advice arrives</td><td>Match it to the quote and firm order; flag any change in line or terms; apply signing down</td><td>Confirm the signed line; send material changes back to pricing</td></tr>
 <tr><td>Bind</td><td>Book at the signed share; write the contract data record</td><td>Bind approval</td></tr>
 </table></div>
+<p>The insurer takes a line in both cases. Only the size changes: a lead line is often large, a follow line small. Taking 100% of a risk is possible but rare.</p>
 <div class="box gotcha"><b class="lbl">Watch for</b>Designs drawn only for the lead case. In many London portfolios a large share of lines are follow lines, and the follow branch needs its own agent work and decision point.</div>
 <div class="box gotcha"><b class="lbl">Watch the word "quote"</b>In wholesale subscription business the broker builds the slip and takes it round the market. Underwriters commit by stamping a line. They do not "generate a quote". Quote generation belongs to retail and to some company-market classes. An agent called "quote generation" will lose a wholesale audience in the first minute. Say "our terms and line", and keep the quote-document agent for the segments where the insurer writes the documents.</div>
 </article>
@@ -1974,7 +1985,7 @@ Change log:</code></pre>
   <li><b>Submission:</b> facts with source and confidence, document references, clearance, triage.</li>
   <li><b>Exposure:</b> locations, values, <abbr title="Construction, Occupancy, Protection, Exposure: the four groups of property risk characteristics per location.">COPE</abbr>, geocodes, hazard, model results, defaults applied.</li>
   <li><b>Quote:</b> structure, versions, every engine run, rating factors, rationale, approval.</li>
-  <li><b>Policy:</b> bound contract, signed line, contract data record, documents.</li>
+  <li><b>Risk (policy):</b> bound contract, signed line, contract data record, endorsements, documents. The London market calls the bound contract the "risk"; use its word in the model and on the slides.</li>
   <li><b>Reference:</b> clauses, appetite, authority, guidelines, precedents.</li>
 </ul></div><div>
 <h4>Standards to align with</h4>
@@ -2060,6 +2071,9 @@ Change log:</code></pre>
 <div class="tbl"><table>
 <tr><th>Check</th><th>Question</th></tr>
 <tr><td>Scope</td><td>Does the first page say which business it serves: wholesale or retail, Lloyd&#x27;s or company market, lead or follow? Leaders ask this first. If the view covers all segments, say so and say where the segment detail will come.</td></tr>
+<tr><td>Audience</td><td>Does the deck explain things the audience already knows (lead and follow to London market leaders, for example)? Cut them and show what the architecture changes for them.</td></tr>
+<tr><td>Their words</td><td>Do the stage names match the client's own value chain, and the focus areas match their goals for the year? Do the systems match what this business unit actually uses?</td></tr>
+<tr><td>Not linear</td><td>Does the process show that work can pause for more information and resume? A strictly linear flow tells underwriters they are locked into one big workflow.</td></tr>
 <tr><td>Process first</td><td>Does every agent map to a step in the agreed process? Is any process step left without an owner?</td></tr>
 <tr><td>Agent or tool</td><td>Which "agents" make no model call? Reclassify them as tools (<a href="#ip-split">J5</a>).</td></tr>
 <tr><td>Rung</td><td>Is the highest rung recorded for each agent, with the confidence signal and threshold?</td></tr>
@@ -2074,6 +2088,19 @@ Change log:</code></pre>
 <tr><td>Evidence</td><td>Is there a test set and a metric for each agent before it is built?</td></tr>
 </table></div>
 <div class="box say"><b class="lbl">Say this</b>"The list is a good base. Before we detail it, let us agree one name per agent, mark which steps are tools, add the steps our market needs, and attach a queue and a test set to every agent."</div>
+</article>
+
+<article class="card" id="ip-rules">
+<span class="tag">J14 · Governance</span>
+<h3>Governing the rules agents apply</h3>
+<p>Many insurers already govern their automated underwriting rules: a quarterly portfolio review, a change log, an approval by a senior underwriting body, a change by the tech team, then communication to controls. Agents apply the same kinds of rules, plus prompts, guidelines and thresholds. Put them under the same process instead of inventing a second one.</p>
+<ul>
+  <li><b>Rules as governed data.</b> Algorithm rules, triage rules and agent guidelines live in one store with an owner, a version and an effective date. Every agent output records the rule version it applied.</li>
+  <li><b>One change process.</b> A change to an agent prompt or threshold goes through the same change log and approval as a rule change.</li>
+  <li><b>Agents help run the process.</b> They can prepare the portfolio <abbr title="Managed Instance: here, Azure Managed Instance for Apache Cassandra.">MI</abbr> pack, draft change log entries, replay a proposed rule against recent submissions to show its effect, and track approvals against the target time. The approval stays with people.</li>
+  <li><b>Test before release.</b> Every approved change runs against a set of past submissions before it goes live, and the result is attached to the change log.</li>
+</ul>
+<div class="box say"><b class="lbl">Say this</b>"You already govern your algorithm rules well. We put the agents' rules and prompts into the same change log and the same approval, so there is one way to change how underwriting decisions are made."</div>
 </article>
 </section>
 
