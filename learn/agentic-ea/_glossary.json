@@ -6,6 +6,18 @@
   "OS": "Ordnance Survey: Great Britain's national mapping agency, which publishes AddressBase and OS Open UPRN.",
   "PDF": "Portable Document Format: a fixed-layout document file.",
   "L4": "Learning step 4: the fourth block of this guide's learning track.",
-  "L7": "Learning step 7: the last block of this guide's learning track."
+  "L7": "Learning step 7: the last block of this guide's learning track.",
+  "PQP": "Pre-quote process: every underwriting step before an approved price, from triage to pricing.",
+  "NTU": "Not taken up: the broker or client did not accept the quote.",
+  "MVP1": "Minimum Viable Product 1: the first release of a programme, here of the digital follow platform.",
+  "UW": "Underwriter: decides whether to accept a risk, on what terms and at what price.",
+  "UWA": "Underwriting assistant: prepares files and handles lower-complexity tasks for underwriters.",
+  "UA": "Underwriting assistant: prepares files and handles lower-complexity tasks for underwriters.",
+  "MO": "Middle office: checks and controls work between underwriters and shared services.",
+  "ESS": "Enterprise shared services: the team that creates submissions, keys data, runs checks and binds risks.",
+  "DF": "Digital follow: deploying follow capacity through digital, rules-based or algorithmic processes.",
+  "ESG": "Environmental, Social and Governance: screening criteria for environmental and social impact and governance.",
+  "AML": "Anti-Money Laundering: checks that stop the business being used to launder money.",
+  "ABC": "Anti-Bribery and Corruption: checks that the business is not exposed to bribery or corruption."
  }
 }

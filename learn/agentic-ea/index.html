@@ -153,6 +153,7 @@ ol{padding-left:22px}
   <a href="#plan">Plan</a>
   <a href="#check">Self-check</a>
   <a href="#domain">A Domain</a>
+  <a href="#ukl">A2 UK&amp;L</a>
   <a href="#programme">B Programme</a>
   <a href="#current">C Current state</a>
   <a href="#target">D Target state</a>
@@ -225,6 +226,10 @@ ol{padding-left:22px}
   <div class="session"><span class="snum"><abbr title="Learning step 7: the last block of this guide&#x27;s learning track.">L7</abbr></span><div>
     <p><b>Governance and the market (1 h).</b> Part H <a href="#governance">governance</a>, Part I <a href="#buy">buy or build</a>, and <a href="#changed">what changed</a>.</p>
   </div></div>
+  <div class="session"><span class="snum">L8</span><div>
+    <p><b>The <abbr title="United Kingdom: England, Scotland, Wales and Northern Ireland.">UK</abbr> &amp; Lloyd's unit and the newer market topics (1.5 h).</b> Cards <a href="#d-endorse">A10</a> to <a href="#d-paper">A13</a>, then Part A2 <a href="#ukl"><abbr title="United Kingdom: England, Scotland, Wales and Northern Ireland.">UK</abbr>&amp;L</a>. Fill in the bracketed system names from your private notes.</p>
+    <p class="meta">Goal: explain the four 2027 focus areas and the digital follow flow without notes.</p>
+  </div></div>
 </article>
 <article class="card" id="plan-deliver">
 <span class="tag">Track 2 · Delivery</span>
@@ -244,7 +249,7 @@ ol{padding-left:22px}
 
 <!-- ============ SELF-CHECK ============ -->
 <section id="check">
-<h2 class="part">Self-check: eighteen questions</h2>
+<h2 class="part">Self-check: twenty-one questions</h2>
 <p class="part-sub">Answer each one aloud in under 30 seconds before you open it. Do it once now and again at the end of week 1. A miss sends you to the card named in the answer.</p>
 <article class="card" id="c-check">
 <span class="tag">Triage</span>
@@ -267,6 +272,9 @@ ol{padding-left:22px}
 <details class="qa"><summary>16. Which comes first: the firm order or the signed line advice?</summary><div class="ans"><p>The firm order. The insurer is on cover from that point. The signed line advice follows, sometimes after a lag, and gives the final share after any signing down. Card <a href="#d-bind">A9</a>.</p></div></details>
 <details class="qa"><summary>17. Why does the UK and London market variant keep exposure management and cat modelling when the mid-market design does not show it?</summary><div class="ans"><p>It handles more high-value, complex commercial risks, so more submissions need modelled exposure. Its target is low to mid touch. No-touch is not the aim. Card <a href="#p-touch">B4</a>.</p></div></details>
 <details class="qa"><summary>18. What is a colleague decision point?</summary><div class="ans"><p>The programme's term for a human-in-the-loop step (colleague in the loop): a decision a person must make, surfaced in the underwriter workspace. Cards <a href="#p-touch">B4</a>, <a href="#p-refarch">B5</a>.</p></div></details>
+<details class="qa"><summary>19. What are the four 2027 focus areas, and which business does each cover?</summary><div class="ans"><p>Augmented Underwriting (Follow), Market Connectivity (Lead and Follow), <abbr title="Pre-quote process: every underwriting step before an approved price, from triage to pricing.">PQP</abbr> (Lead and Follow) and Cat Modelling (Follow first, then Lead). Card <a href="#uk-focus">U2</a>.</p></div></details>
+<details class="qa"><summary>20. Why does a follower still do due diligence?</summary><div class="ans"><p>It accepts the lead's terms but carries its own share of the risk. It must still check appetite, supported locations, compliance and accumulation, and price its share. Cards <a href="#d-london">A2</a>, <a href="#uk-shape">U1</a>.</p></div></details>
+<details class="qa"><summary>21. What drives Market Connectivity in 2027?</summary><div class="ans"><p>Endorsements: receiving, processing and booking mid-term changes, as well as getting submissions in through one front door. Cards <a href="#d-endorse">A10</a>, <a href="#uk-focus">U2</a>.</p></div></details>
 
 </article>
 </section>
@@ -274,7 +282,7 @@ ol{padding-left:22px}
 <!-- ============ PART A DOMAIN ============ -->
 <section id="domain">
 <h2 class="part">Part A. The insurance domain from zero</h2>
-<p class="part-sub">Ten cards. Read them in order. They assume a banking background and no insurance background. Each ends with the words to use in a workshop.</p>
+<p class="part-sub">Fifteen cards. Read them in order. They assume a banking background and no insurance background. Each ends with the words to use in a workshop.</p>
 <nav class="toc">
   <a href="#d-basics"><span>A1</span>Commercial insurance basics</a>
   <a href="#d-bank"><span>A1b</span>The banking bridge</a>
@@ -287,6 +295,10 @@ ol{padding-left:22px}
   <a href="#d-cat"><span>A7 · deep</span>Cat modelling</a>
   <a href="#d-price"><span>A8</span>Pricing and the quote</a>
   <a href="#d-bind"><span>A9</span>Quote, firm order, signed line</a>
+  <a href="#d-endorse"><span>A10</span>Endorsements, renewals, NTU</a>
+  <a href="#d-algo"><span>A11 · deep</span>Digital follow</a>
+  <a href="#d-controls"><span>A12</span>Underwriting controls</a>
+  <a href="#d-paper"><span>A13</span>Paper, market and words</a>
 </nav>
 
 <article class="card" id="d-basics">
@@ -362,7 +374,7 @@ ol{padding-left:22px}
 </ul></div><div>
 <h4>Why it matters for the design</h4>
 <ul>
-  <li>When your insurer leads, it needs the full cat analysis. When it follows, it may rely more on the lead's terms. Ask whether the pipeline treats lead and follow differently. <span class="prov m">[ask]</span></li>
+  <li>When your insurer leads, it needs the full cat analysis. When it follows, it still checks appetite, supported locations and compliance, and prices its share, but does less work on structure. Ask whether the pipeline treats lead and follow differently. <span class="prov m">[ask]</span></li>
   <li>The same building can arrive twice, once through each route. Duplicate detection belongs in triage.</li>
   <li>Market data standards (<abbr title="Core Data Record: the London market&#x27;s agreed data set for a placement, built on ACORD standards.">CDR</abbr>, <abbr title="Association for Cooperative Operations Research and Development: the body that publishes insurance data standards.">ACORD</abbr>) give you field names for placement data. Do not invent your own.</li>
 </ul></div></div>
@@ -405,6 +417,8 @@ ol{padding-left:22px}
 <tr><td>Exposure management, cat analysts</td><td>Own the cat model settings and accumulation views.</td><td>Background owner</td><td>Model-ready data in a standard format, and resolution statistics.</td></tr>
 <tr><td>Pricing actuaries</td><td>Own the pricing models.</td><td>Background owner</td><td>Stable inputs and versioned outputs.</td></tr>
 <tr><td>Compliance</td><td>Sanctions, regulatory reporting, conduct.</td><td>Control owner</td><td>Screening evidence per submission, and <abbr title="Artificial Intelligence: software that does tasks that normally need human judgement.">AI</abbr> governance records.</td></tr>
+<tr><td>Digital portfolio team</td><td>Runs digital follow portfolios and reviews their rules each quarter.</td><td>Background owner</td><td>Versioned rules, portfolio <abbr title="Managed Instance: here, Azure Managed Instance for Apache Cassandra.">MI</abbr> and impact tests for proposed changes.</td></tr>
+<tr><td>Central underwriting office</td><td>Approves referrals above authority and rule changes.</td><td>Control owner</td><td>Referrals drafted with evidence; a clear change log.</td></tr>
 <tr><td>Broker</td><td>External. Sends submissions, answers queries.</td><td>External</td><td>Fast quotes and specific, early questions when data is missing.</td></tr>
 </table></div>
 <div class="box gotcha"><b class="lbl">Gotchas</b><ul>
@@ -611,7 +625,275 @@ ol{padding-left:22px}
 </ul></div>
 <p class="src">Sources: <a href="https://www.buckhill.co.uk/help/article/underwriting-lifecycle" target="_blank" rel="noopener noreferrer">The underwriting lifecycle</a> [S]; <a href="https://www.insurerbrain.com/wiki/Definition:Signed_line" target="_blank" rel="noopener noreferrer">Definition: signed line</a> [S]; <a href="https://lmalloyds.com/wp-content/uploads/2026/02/LMA-Lead-and-Follow-in-the-Lloyds-and-London-Market.pdf" target="_blank" rel="noopener noreferrer"><abbr title="Lloyd&#x27;s Market Association: the trade body for Lloyd&#x27;s managing agents.">LMA</abbr>: Lead and follow in the Lloyd's and London market</a> (<abbr title="Portable Document Format: a fixed-layout document file.">PDF</abbr>, Feb 2026) [P]. Workshop notes 23 Nov 2026. Checked 23 Nov 2026.</p>
 </article>
+
+<article class="card" id="d-endorse">
+<span class="tag">A10 · Lifecycle</span>
+<h3>After bind: endorsements, renewals and <abbr title="Not taken up: the broker or client did not accept the quote.">NTU</abbr></h3>
+<p>Binding is not the end of the work. A bound risk changes during its life, comes up for renewal, and some quotes never turn into business. Each of these is a separate flow that reuses most of the submission pipeline.</p>
+<div class="tbl"><table>
+<tr><th>Term</th><th>What it means</th><th>What it means for the design</th></tr>
+<tr><td>Endorsement</td><td>A mid-term change to a bound risk: a new location, a changed value, an extended period, a changed clause. The broker sends it and the underwriter agrees it, often with an extra premium or a return premium.</td><td>Classify it as an endorsement at intake, match it to the bound risk, check it against appetite and authority, then book it. High volume and repetitive, so a strong case for agents.</td></tr>
+<tr><td>Renewal</td><td>The same risk offered again for a new period. The insurer reviews how the account performed (claims, loss ratio) and whether it still fits appetite.</td><td>Pre-fill from last year's risk and claims. Run a portfolio health check. Ask the broker only for what changed.</td></tr>
+<tr><td><abbr title="Not taken up: the broker or client did not accept the quote.">NTU</abbr> (not taken up)</td><td>The broker or client did not accept the quote.</td><td>Close the case cleanly, keep the quote for pricing analysis, and record why if known.</td></tr>
+<tr><td>Declaration</td><td>A single risk attached to a line slip or facility under terms agreed up front.</td><td>A lighter flow: check the declaration against the facility's rules and book it at facility level.</td></tr>
+</table></div>
+<div class="box gotcha"><b class="lbl">Watch for</b>Designs that only show new business. In many books, endorsements and renewals outnumber new submissions, and they drive much of the workload in market-facing teams.</div>
+<div class="box say"><b class="lbl">Say this</b>"Endorsements go through the same front door as submissions. The intake agent recognises them, matches them to the bound risk, and they follow a shorter path to booking."</div>
+</article>
+
+<article class="card" id="d-algo">
+<span class="tag">A11 · London market</span>
+<h3>Digital follow and augmented underwriting</h3>
+<p>Follow capacity is the London market's traditional strength, and it is moving fast from manual follow (emails, phone calls, walking the slip round the market) to digital, rules-based and algorithmic follow. Lloyd's guidance defines digital follow as deploying follow capacity through digital, rules-based or algorithmic processes that align with the lead underwriter's terms and pricing.</p>
+<h4>Four models the market uses</h4>
+<div class="tbl"><table>
+<tr><th>Model</th><th>How it works</th><th>Where agents fit</th></tr>
+<tr><td>Augmented underwriting</td><td>Rules and data do most of the checks; an underwriter still reviews and decides each risk, much faster</td><td>Take the remaining manual checks, summaries, referrals and rekeying; present a recommendation with evidence</td></tr>
+<tr><td>Pure algorithmic underwriting</td><td>An algorithm decides each follow line within pre-set appetite and authority, with no underwriter on the individual risk</td><td>Mostly code and rules; agents handle exceptions and monitoring</td></tr>
+<tr><td>Digital and algorithmic broker facilities</td><td>A broker-run facility gives automatic follow capacity from several insurers for risks that meet set criteria</td><td>Check each declaration against the facility rules; reconcile and book</td></tr>
+<tr><td>Active portfolio trackers</td><td>The insurer follows a portfolio of a lead's business rather than choosing risk by risk</td><td>Portfolio monitoring, accumulation and performance reports</td></tr>
+</table></div>
+<h4>What the platforms check</h4>
+<ul>
+  <li>Appetite and eligibility, often applied by the broker's own system before the request reaches the insurer.</li>
+  <li>Compliance screens, clause checks and aggregation checks (see <a href="#d-controls">A12</a>).</li>
+  <li>A capacity offer: the line the insurer is willing to take.</li>
+  <li>Data arrives as structured slip data from the placing platforms, which is why follow business is the easiest place to start.</li>
+</ul>
+<div class="box gotcha"><b class="lbl">Watch for</b>Rebuilding what the follow platform already does. Map which checks the platform makes, then put agents only on the manual steps that remain.</div>
+<div class="box say"><b class="lbl">Say this</b>"Digital follow already automates most checks. Our agents take the work that is still manual around the platform, so underwriters spend their time on the decisions."</div>
+<p class="src">Sources: <a href="https://www.lloyds.com/market-resources/delegated-authorities/market-knowledge/delegated-underwriting-guidance" target="_blank" rel="noopener noreferrer">Lloyd's delegated underwriting guidance</a> [P]; <a href="https://lmalloyds.com/wp-content/uploads/2026/02/LMA-Lead-and-Follow-in-the-Lloyds-and-London-Market.pdf" target="_blank" rel="noopener noreferrer"><abbr title="Lloyd&#x27;s Market Association: the trade body for Lloyd&#x27;s managing agents.">LMA</abbr>, Lead and Follow in the Lloyd's and London Market (Feb 2026)</a> [P]; <a href="https://www.insurancetimes.co.uk/analysis/techtalk-enhanced-underwriting-prompts-transformational-stage-for-insurance/1458118.article" target="_blank" rel="noopener noreferrer">Insurance Times on enhanced underwriting</a> [S]. Checked 5 Dec 2026.</p>
+</article>
+
+<article class="card" id="d-controls">
+<span class="tag">A12 · Controls</span>
+<h3>Underwriting controls: clearance, screening, aggregates and referrals</h3>
+<p>Before an underwriter can quote, a set of controls must pass. Most are rules or service calls, which makes them good tools for agents to call. The judgement sits in the exceptions.</p>
+<div class="tbl"><table>
+<tr><th>Control</th><th>What it checks</th><th>Usual rung</th></tr>
+<tr><td>Name clearance</td><td>Whether the insured is already known, and whether another broker has already brought the same risk to us</td><td>Tool call; a person resolves ambiguous matches</td></tr>
+<tr><td>Sanctions and <abbr title="Know Your Customer: checks that confirm who a customer is before doing business.">KYC</abbr></td><td>The insured, parties and countries against sanctions lists; who the customer is</td><td>Tool call; any hit that is not a clean pass goes to compliance</td></tr>
+<tr><td>Compliance screens</td><td><abbr title="Client-Side Rendering: the browser builds the page with JavaScript.">CSR</abbr> and <abbr title="Environmental, Social and Governance: screening criteria for environmental and social impact and governance.">ESG</abbr> exclusions, excluded locations, <abbr title="Anti-Money Laundering: checks that stop the business being used to launder money.">AML</abbr>, anti-bribery and corruption (<abbr title="Anti-Bribery and Corruption: checks that the business is not exposed to bribery or corruption.">ABC</abbr>), already-renewed checks</td><td>Rules</td></tr>
+<tr><td>Clause checks</td><td>Whether the slip's clauses are acceptable or need a referral</td><td>Rules, then an <abbr title="Large Language Model: an AI model trained on large text corpora to understand and generate language.">LLM</abbr> for unusual wording</td></tr>
+<tr><td>Aggregates (aggs)</td><td>Our total exposure in one area or to one event, against limits</td><td>Code against the exposure database</td></tr>
+<tr><td>Appetite and authority</td><td>Whether the risk fits the class appetite, and whether the underwriter can write it at this size</td><td>Rules; above authority, a referral</td></tr>
+<tr><td>Referral</td><td>A risk outside an underwriter's authority goes to a senior underwriter or a central underwriting office for approval</td><td>Human decision; agents draft the referral</td></tr>
+</table></div>
+<h4>Rules change too</h4>
+<p>Appetite, triage and algorithm rules are reviewed regularly, often every quarter, against portfolio results and market knowledge. Changes go into a change log, need approval from a senior underwriting body, and are then made by a tech team and communicated to the control functions. See <a href="#ip-rules">J14</a> for how agents fit into this.</p>
+<div class="box say"><b class="lbl">Say this</b>"The controls stay exactly as they are. Agents call them as tools, collect the evidence, and send only the exceptions to people."</div>
+</article>
+
+<article class="card" id="d-paper">
+<span class="tag">A13 · Structure</span>
+<h3>Whose paper, which market, and what to call the contract</h3>
+<div class="grid2"><div>
+<h4>Syndicate and company business</h4>
+<ul>
+  <li>A large insurer often writes in London through several legal entities: one or more Lloyd's syndicates and one or more insurance companies. Each has its own capital behind it.</li>
+  <li><b>Lloyd's business</b> comes through accredited Lloyd's brokers. <b>Company market business</b> comes through company market brokers. The underwriting work is very similar; the entity that writes the risk and the system that books it differ.</li>
+  <li>Expect a different booking system for syndicate business and for company business.</li>
+</ul></div><div>
+<h4>Wholesale and retail</h4>
+<ul>
+  <li><b>Wholesale:</b> large or specialist risks placed by brokers in the subscription market. The broker builds the slip; underwriters commit a line.</li>
+  <li><b>Retail:</b> smaller risks where the insurer builds the quote and the documents itself.</li>
+  <li>Quote generation belongs to retail. In wholesale the output is our terms and our line.</li>
+</ul></div></div>
+<h4>Words that change between markets</h4>
+<div class="tbl"><table>
+<tr><th>London market word</th><th>Elsewhere</th><th>Why it matters</th></tr>
+<tr><td>Risk</td><td>Policy</td><td>The London market calls the bound contract the risk. Use its word in data models and on slides.</td></tr>
+<tr><td>Line (written, signed)</td><td>Share, participation</td><td>We take a line whether we lead or follow; only the size differs. A lead line is often large; a follow line is often small; 100% is rare.</td></tr>
+<tr><td>Layer</td><td>Tranche</td><td>A programme can be split into layers (for example the first million, then the next tens of millions). Cat models and pricing work layer by layer.</td></tr>
+<tr><td>Slip, <abbr title="Market Reform Contract: the London market&#x27;s standard slip format for a placement.">MRC</abbr></td><td>Policy schedule, contract</td><td>The contract document the broker builds and takes round the market.</td></tr>
+</table></div>
+<div class="box gotcha"><b class="lbl">Watch for</b>Explaining lead and follow to London market leaders. They know it. Spend the time on what the architecture changes for them.</div>
+</article>
+
 </section>
+
+<!-- ============ PART A2 UK&L ============ -->
+<section id="ukl">
+<h2 class="part">Part A2. The <abbr title="United Kingdom: England, Scotland, Wales and Northern Ireland.">UK</abbr> &amp; Lloyd's business unit</h2>
+<p class="part-sub">Eight cards. What this business unit writes, how its work flows today, what it wants from 2027, and the words you will hear on calls. Read Part A first. This page is public, so internal system names appear as <span class="prov m">[bracket]</span> prompts; keep the real names in your private notes.</p>
+<nav class="toc">
+  <a href="#uk-shape"><span>U1 · core</span>What the unit writes</a>
+  <a href="#uk-focus"><span>U2 · core</span>The 2027 focus areas</a>
+  <a href="#uk-journey"><span>U3</span>Today's journey and roles</a>
+  <a href="#uk-follow"><span>U4 · deep</span>The digital follow flow</a>
+  <a href="#uk-cat"><span>U5</span>From exposure to price</a>
+  <a href="#uk-rules"><span>U6</span>How rules change</a>
+  <a href="#uk-words"><span>U7</span>Words from the calls</a>
+  <a href="#uk-open"><span>U8</span>What is still open</a>
+</nav>
+
+<article class="card" id="uk-shape">
+<span class="tag">U1 · Core</span>
+<h3>What the <abbr title="United Kingdom: England, Scotland, Wales and Northern Ireland.">UK</abbr> &amp; Lloyd's unit writes</h3>
+<p>The <abbr title="United Kingdom: England, Scotland, Wales and Northern Ireland.">UK</abbr> &amp; Lloyd's (<abbr title="United Kingdom: England, Scotland, Wales and Northern Ireland.">UK</abbr>&amp;L) unit writes mostly large commercial and specialty risks in the London market. For this design it counts as one region. Other regions of the same group ran an earlier design for mid-market business, so <abbr title="United Kingdom: England, Scotland, Wales and Northern Ireland.">UK</abbr>&amp;L adds what that design did not need.</p>
+<div class="tbl"><table>
+<tr><th>Segment</th><th>Who builds the contract</th><th>What the insurer does</th><th>Booked in</th></tr>
+<tr><td>Lloyd's and company market, Lead</td><td>The accredited broker builds the slip, working with the Lead on clauses and pricing</td><td>Shapes terms and price; takes a line, often large</td><td>Syndicate system <span class="prov m">[name]</span> or company system <span class="prov m">[name]</span></td></tr>
+<tr><td>Lloyd's and company market, Follow</td><td>The broker builds the slip with the Lead's terms</td><td>Still checks appetite, supported locations and compliance; accepts the Lead's terms for a smaller line, or declines</td><td>As above; digital follow business is booked as declarations against a master line slip</td></tr>
+<tr><td>Retail</td><td>The insurer</td><td>Builds the quote and documents</td><td>Company system <span class="prov m">[name]</span></td></tr>
+</table></div>
+<div class="grid2"><div>
+<h4>How it differs from the mid-market design</h4>
+<ul>
+  <li><b>Exposure:</b> large <abbr title="Statements of Values: brokers&#x27; schedules of insured locations with their values and characteristics.">SOVs</abbr> with many locations and mixed data quality.</li>
+  <li><b>Cat modelling:</b> needed for many risks; a separate team runs it.</li>
+  <li><b>Market structure:</b> Lead and Follow, written and signed lines.</li>
+  <li><b>Endorsements:</b> a major part of the workload.</li>
+  <li><b>Product rules:</b> many risk questions are not written down yet.</li>
+</ul></div><div>
+<h4>Why the last attempt stopped</h4>
+<p>An earlier underwriting workbench tried to harmonise one process across regions and lines of business. Each region and line had its own sub-guidelines, and the harmonisation never converged. The agentic approach keeps one process skeleton and puts the variation into agent context.</p>
+</div></div>
+<div class="box say"><b class="lbl">Say this</b>"One skeleton for every segment. The differences between Lead, Follow, syndicate, company and retail live in the rules and context the agents use."</div>
+</article>
+
+<article class="card" id="uk-focus">
+<span class="tag">U2 · Core</span>
+<h3>The 2027 focus areas</h3>
+<p>The business named four focus areas for 2027. Each covers different business. A fifth area, delegated authority, has nothing agentic planned for 2027.</p>
+<div class="tbl"><table>
+<tr><th>Focus area</th><th>Business</th><th>What it means</th><th>What agents change</th></tr>
+<tr><td>Augmented Underwriting</td><td>Follow</td><td>The digital follow programme, formerly called the algorithmic trading platform. The aim is to make a large share of Follow business low-touch so it can scale.</td><td>Take the manual checks, summaries, referrals and rekeying around the follow platform (<a href="#uk-follow">U4</a>)</td></tr>
+<tr><td>Market Connectivity</td><td>Lead and Follow</td><td>How work reaches the insurer from email and the placing platforms, and how it is handled once it arrives. In 2027 the main driver is endorsements: receive, process and book them.</td><td>One front door; early appetite check; broker requests that pause and resume the flow; endorsements end to end. The platforms belong to the market and are not changed</td></tr>
+<tr><td><abbr title="Pre-quote process: every underwriting step before an approved price, from triage to pricing.">PQP</abbr> (pre-quote process)</td><td>Lead and Follow</td><td>Everything from triage to an approved price: entity checks, clearance, enrichment, risk structuring and pricing</td><td>Reuse most agents from the other regions with <abbr title="United Kingdom: England, Scotland, Wales and Northern Ireland.">UK</abbr>&amp;L context; pricing orchestration across engines</td></tr>
+<tr><td>Cat Modelling</td><td>Follow first, then Lead</td><td>Getting exposure data model-ready and through the cat models to the pricing tool. Over time, a global tool</td><td>An <abbr title="Statement of Values: the broker&#x27;s schedule of insured locations with their values and characteristics.">SOV</abbr> ingestion agent and the hand-off to the cat models (<a href="#uk-cat">U5</a>)</td></tr>
+</table></div>
+<div class="box gotcha"><b class="lbl">Watch for</b>Older decks that list three focus areas (Market Connectivity, Submission Triage, <abbr title="Pre-quote process: every underwriting step before an approved price, from triage to pricing.">PQP</abbr> with Cat Modelling). The business replaced them with these four. Triage now sits inside <abbr title="Pre-quote process: every underwriting step before an approved price, from triage to pricing.">PQP</abbr> and Augmented Underwriting.</div>
+</article>
+
+<article class="card" id="uk-journey">
+<span class="tag">U3 · Process</span>
+<h3>Today's journey and who does what</h3>
+<p>A broker sends a submission to an underwriter by email, through a placing platform, or in person in the Lloyd's room. Then the work moves between teams:</p>
+<ol>
+  <li>The underwriter forwards it to shared services, who create the submission, extract data from the attachments and key it into the system.</li>
+  <li>Middle office checks what shared services entered.</li>
+  <li>The underwriting assistant assembles the file and presents it to the underwriter.</li>
+  <li>The underwriter decides, prices and sets terms; referrals above authority go to a central underwriting office.</li>
+  <li>Shared services bind and book the risk.</li>
+</ol>
+<div class="tbl"><table>
+<tr><th>Role (abbreviation on calls)</th><th>Job today</th><th>In the target</th></tr>
+<tr><td>Underwriter (<abbr title="Underwriter: decides whether to accept a risk, on what terms and at what price.">UW</abbr>)</td><td>Decides, prices, holds authority</td><td>Keeps the decisions; works from agent-prepared files in a copilot</td></tr>
+<tr><td>Underwriting assistant (<abbr title="Underwriting assistant: prepares files and handles lower-complexity tasks for underwriters.">UWA</abbr> or <abbr title="Underwriting assistant: prepares files and handles lower-complexity tasks for underwriters.">UA</abbr>)</td><td>Assembles files, rekeys quotes and lines into the placing platform</td><td>Works the data clarification and broker queues; confirms what agents post</td></tr>
+<tr><td>Middle office (<abbr title="Middle office: checks and controls work between underwriters and shared services.">MO</abbr>)</td><td>Checks shared services' work</td><td>Reviews exceptions only</td></tr>
+<tr><td>Shared services (<abbr title="Enterprise shared services: the team that creates submissions, keys data, runs checks and binds risks.">ESS</abbr>)</td><td>Creates submissions, keys data, runs checks, binds</td><td>Most keying goes; handles bounded instructed tasks</td></tr>
+<tr><td>Digital portfolio team</td><td>Runs the digital follow portfolio and its rule reviews</td><td>Owns the algorithm rules agents apply</td></tr>
+<tr><td>Cat modelling team</td><td>Runs the cat models</td><td>Receives model-ready exposure from agents</td></tr>
+<tr><td>Central underwriting office</td><td>Approves referrals and rule changes</td><td>Keeps the approval</td></tr>
+<tr><td>Governance and controls</td><td>Keeps controls and communications current</td><td>Same, including agent changes</td></tr>
+</table></div>
+<p>The pains: each line of business works its own way, work bounces between teams, data is rekeyed into several systems, and much underwriting knowledge is not written down. Accountability stays with the underwriter; the agents take on the work. Underwriters liked that framing on the calls.</p>
+</article>
+
+<article class="card" id="uk-follow">
+<span class="tag">U4 · Deep</span>
+<h3>The digital follow flow, step by step</h3>
+<p>This is the flow behind Augmented Underwriting. It covers Follow business placed through Whitespace and booked against a master line slip. It runs in three stages: pre-bind, bind, and a monthly cat modelling and pricing cycle. The numbers below follow the business's own flow diagram.</p>
+<div class="tbl"><table>
+<tr><th>Steps</th><th>What happens</th><th>Who or what does it</th><th>Agent opportunity</th></tr>
+<tr><td>1 to 5</td><td>The broker's system applies the insurer's appetite; the broker sends the quote request on Whitespace; the digital placement platform ingests it; a digital case and a submission pipeline are created</td><td>Broker; platforms <span class="prov m">[names]</span></td><td>Keep as is; link the central submission record</td></tr>
+<tr><td>7 to 16</td><td>Run concurrently: compliance checks, clause checks, name clearance, sanctions, aggregates checks, a capacity offer; data quality, <abbr title="Statement of Values: the broker&#x27;s schedule of insured locations with their values and characteristics.">SOV</abbr> review and summary completeness</td><td>Follow platform; shared services for the manual checks</td><td>Agents run the remaining manual checks and write the results back; people see exceptions</td></tr>
+<tr><td>17 to 25</td><td>Moved to "<abbr title="Underwriter: decides whether to accept a risk, on what terms and at what price.">UW</abbr> pending review"; the underwriter reviews the summary, raises referrals by email, adds notes and subjectivities, sets quote or decline</td><td>Shared services; underwriter; central underwriting office for referrals</td><td>Workflow moves the state; agent drafts the referral, notes and subjectivities</td></tr>
+<tr><td>26 to 34</td><td>The assistant records our quote or decline in Whitespace; the broker accepts or marks <abbr title="Not taken up: the broker or client did not accept the quote.">NTU</abbr>; on a firm order the assistant puts down our written line; Whitespace updates the signed line</td><td>Underwriting assistant; broker</td><td>Agent prepares the entry and posts it after a person confirms; platform events update the record instead of emails</td></tr>
+<tr><td>35 to 38</td><td>Shared services download the signed slip and book the declaration at master line slip level; the platform summary is kept as the underwriting rationale</td><td>Shared services; syndicate system <span class="prov m">[name]</span></td><td>Bind agent prepares the booking and attaches the rationale</td></tr>
+<tr><td>41 to 44</td><td>Monthly: the broker sends a cleaned <abbr title="Statement of Values: the broker&#x27;s schedule of insured locations with their values and characteristics.">SOV</abbr> batch; the cat team models it; the pricing tools are populated; outputs are filed</td><td>Broker; cat modelling team; digital portfolio team</td><td><abbr title="Statement of Values: the broker&#x27;s schedule of insured locations with their values and characteristics.">SOV</abbr> ingestion agent validates the batch and hands it to the cat models</td></tr>
+</table></div>
+<h4><abbr title="Minimum Viable Product 1: the first release of a programme, here of the digital follow platform.">MVP1</abbr> and after</h4>
+<ul>
+  <li><b>In the first release (<abbr title="Minimum Viable Product 1: the first release of a programme, here of the digital follow platform.">MVP1</abbr>)</b>, shared services ran name clearance and sanctions by hand.</li>
+  <li><b>After <abbr title="Minimum Viable Product 1: the first release of a programme, here of the digital follow platform.">MVP1</abbr></b>, the follow platform runs both through <abbr title="Application Programming Interfaces: defined contracts that one program uses to call another.">APIs</abbr> to the screening services and records the results itself. The old workbench also creates a digital case at intake, and referrals could move into it.</li>
+  <li><b>A tension to raise:</b> that workbench does not handle line slips and is being retired, yet the later flow leans on it. The design needs a long-term home for the digital case.</li>
+</ul>
+<div class="box say"><b class="lbl">Say this</b>"The platform keeps the checks it already makes. The agents take steps 9, 13 and 16, the summary and referral work, the rekeying into Whitespace and the booking preparation."</div>
+</article>
+
+<article class="card" id="uk-cat">
+<span class="tag">U5 · Modelling</span>
+<h3>From exposure to price</h3>
+<p>The cat modelling chain has four links. Know them, because the agents hand off between them.</p>
+<ol>
+  <li><b>Exposure platform</b> <span class="prov m">[name]</span>: turns the broker's exposure data into structured tables. The business is not tied to this step, so an <abbr title="Statement of Values: the broker&#x27;s schedule of insured locations with their values and characteristics.">SOV</abbr> ingestion agent can take it over.</li>
+  <li><b>Cat model:</b> Moody's <abbr title="Risk Management Solutions: the catastrophe modelling business now part of Moody&#x27;s.">RMS</abbr> runs the models. It does more than give a score: it models how losses fall into each layer of the programme.</li>
+  <li><b>Model output form</b> <span class="prov m">[name]</span>: carries the model results across.</li>
+  <li><b>Pricing tool</b> <span class="prov m">[name]</span>: receives the results and produces the technical price, alongside line-of-business raters.</li>
+</ol>
+<p>Follow business starts here: the broker's monthly <abbr title="Statement of Values: the broker&#x27;s schedule of insured locations with their values and characteristics.">SOV</abbr> batch goes through the chain once a month across the portfolio. Lead business follows later, risk by risk. The cat modelling team keeps ownership of the models.</p>
+<div class="box gotcha"><b class="lbl">Watch for</b>Explaining cat modelling in depth to this audience. Keep it simple: ingest, model, hand to pricing. The value is model-ready data without manual cleansing.</div>
+</article>
+
+<article class="card" id="uk-rules">
+<span class="tag">U6 · Governance</span>
+<h3>How the underwriting rules change</h3>
+<p>The digital follow algorithm rules and the renewal triage rules change through a governed process:</p>
+<ol>
+  <li>Every quarter, the digital portfolio team and the underwriting manager review each line's portfolio using <abbr title="Managed Instance: here, Azure Managed Instance for Apache Cassandra.">MI</abbr> and market knowledge, with underwriters, a portfolio specialist, an actuary and operations.</li>
+  <li>Proposed changes go into a change log and are sent for approval by the central underwriting office, with a target of a few days (same day in an emergency).</li>
+  <li>The tech team reviews the change, meets the business if needed, makes the change and updates the log.</li>
+  <li>The underwriting manager informs everyone involved, and governance and controls update the controls and communications.</li>
+</ol>
+<p>This is the model for governing agent rules and prompts: one change log, one approval, a test on past submissions before release. See <a href="#ip-rules">J14</a>.</p>
+</article>
+
+<article class="card" id="uk-words">
+<span class="tag">U7 · Lexicon</span>
+<h3>Words you will hear on the calls</h3>
+<div class="tbl"><table>
+<tr><th>Word</th><th>Meaning here</th></tr>
+<tr><td><abbr title="United Kingdom: England, Scotland, Wales and Northern Ireland.">UK</abbr>&amp;L</td><td>The <abbr title="United Kingdom: England, Scotland, Wales and Northern Ireland.">UK</abbr> &amp; Lloyd's business unit</td></tr>
+<tr><td><abbr title="Pre-quote process: every underwriting step before an approved price, from triage to pricing.">PQP</abbr></td><td>Pre-quote process: everything before an approved price</td></tr>
+<tr><td><abbr title="Colleague in the loop: an enterprise name for human in the loop, a step where a person must decide.">CITL</abbr></td><td>Colleague in the loop: the business's term for human-in-the-loop. Use it instead of naming roles</td></tr>
+<tr><td>Colleague decision point</td><td>A step where a colleague must decide, shown in the underwriter's workspace</td></tr>
+<tr><td>Augmented Underwriting</td><td>The Follow focus area; formerly the algorithmic trading platform</td></tr>
+<tr><td>Digital follow (<abbr title="Digital follow: deploying follow capacity through digital, rules-based or algorithmic processes.">DF</abbr>)</td><td>The follow platform and its flow</td></tr>
+<tr><td>Master line slip</td><td>The facility that digital follow declarations are booked against</td></tr>
+<tr><td>Capacity offer</td><td>The line the platform proposes to take</td></tr>
+<tr><td>Aggs checks</td><td>Aggregate (accumulation) checks</td></tr>
+<tr><td>Subjectivities</td><td>Conditions attached to a quote or line</td></tr>
+<tr><td><abbr title="Not taken up: the broker or client did not accept the quote.">NTU</abbr></td><td>Not taken up</td></tr>
+<tr><td>Risk</td><td>The bound contract (the policy, elsewhere)</td></tr>
+<tr><td>The box</td><td>An underwriter's desk in the Lloyd's room</td></tr>
+<tr><td>Digital case</td><td>The workbench record created for a digital follow risk</td></tr>
+<tr><td>Agentic hub</td><td>The group platform where every agent must be registered and deployed; it holds the guardrails</td></tr>
+<tr><td>Product rules tool</td><td>The tool other regions use to hold question sets and rules per product; reuse for <abbr title="United Kingdom: England, Scotland, Wales and Northern Ireland.">UK</abbr>&amp;L is being evaluated</td></tr>
+</table></div>
+<h4>Systems by role (fill in privately)</h4>
+<div class="tbl"><table>
+<tr><th>Role</th><th>Name</th></tr>
+<tr><td>Syndicate booking system</td><td><span class="prov m">[name]</span></td></tr>
+<tr><td>Company and retail booking system</td><td><span class="prov m">[name]</span></td></tr>
+<tr><td>Digital placement platform (receives Whitespace data)</td><td><span class="prov m">[name]</span></td></tr>
+<tr><td>Old underwriting workbench (being retired)</td><td><span class="prov m">[name]</span></td></tr>
+<tr><td>Exposure platform and model output form</td><td><span class="prov m">[names]</span></td></tr>
+<tr><td>Pricing tool</td><td><span class="prov m">[name, to confirm]</span></td></tr>
+<tr><td>Screening services</td><td><span class="prov m">[names]</span></td></tr>
+</table></div>
+</article>
+
+<article class="card" id="uk-open">
+<span class="tag">U8 · Open</span>
+<h3>What is still open, and how it shapes the design</h3>
+<div class="tbl"><table>
+<tr><th>Open point</th><th>Why it matters</th></tr>
+<tr><td>Which deliverables form the Q1 <abbr title="Minimum Viable Product: the smallest working release that proves value.">MVP</abbr></td><td>Sets the build order. The business decides; our suggestion is Augmented Underwriting and Market Connectivity first</td></tr>
+<tr><td>The agreed description of Market Connectivity</td><td>The business will refine it; endorsements are the 2027 driver</td></tr>
+<tr><td>The enterprise value-chain wording</td><td>The stage names on every diagram should use the business's own words</td></tr>
+<tr><td>Where product rules live</td><td>Reuse the other regions' product rules tool, extend it, or keep a separate governed store</td></tr>
+<tr><td>Where the digital case lives once the old workbench goes</td><td>Decides the submission store for Follow business; the central submission record is a candidate</td></tr>
+<tr><td>The pricing tool and the full application list</td><td>Completes the integration inventory</td></tr>
+<tr><td>Volumes, turnaround targets, authority limits</td><td>Sizes the platform and the decision points</td></tr>
+</table></div>
+<p>Where the design stands: Part B (programme), Part D (target state) and Part J (principles, including where the true state of a submission lives, <a href="#ip-orch">J6</a>).</p>
+</article>
+</section>
+
+
 
 <!-- ============ PART B PROGRAMME ============ -->
 <section id="programme">
