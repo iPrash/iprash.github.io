@@ -780,6 +780,9 @@ svg.d text.s{font-size:11px;fill:var(--muted)}
   <li>Auto-save makes it worse: more saves mean more overlapping calls. Fix the race before any automatic save or submit comes back.</li>
   <li>Submit often starts more work, such as a tax call and the hand-off downstream. Check what runs on submit, and in what order.</li>
   <li>A fix in the form does not stop a change reaching the downstream system out of order. Look at both halves.</li>
+  <li>A Save or Discard prompt with a close button is a third path. If closing it lets submit go ahead, unsaved values are lost. Make submit wait for the save.</li>
+  <li>A quantity saved before its price reply comes back gets sent with the old price. Submit should wait for any pending price call, or the server should recalculate the price.</li>
+  <li>Find out exactly when the "needs sending" flag is cleared: when the sender picks the line up, or when downstream accepts it. Edits saved between the read and the clear are the ones that get lost.</li>
 </ul></div>
 <div class="box say"><b class="lbl">Say this</b>"There may be two races here: one in the form before save, and one after submit while the order is still in flight. The first usually has a small fix, applying only the latest reply and flagging the field while a price is pending. The second is the sequencing problem in the other direction, so a change must not overtake its submit. And whichever we fix, the user should see when a change did not go through."</div>
 <p class="src">Sources: [P] <a href="https://learn.microsoft.com/en-us/power-apps/developer/data-platform/optimistic-concurrency" target="_blank" rel="noopener noreferrer">Dataverse optimistic concurrency</a>; [P] <a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortController" target="_blank" rel="noopener noreferrer">AbortController: cancel a superseded request</a>. Checked 30 Nov 2026.</p>
