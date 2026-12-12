@@ -110,6 +110,13 @@
       D. As an assistant message at the start of <code>messages</code></p>
       <details><summary>Answer</summary>A. The system prompt is its own request field, next to `messages`. B does not work as the first entry, because roles in `messages` are `user` and `assistant`. C can appear to work, but it mixes your standing instructions with the user's turn and is not the designed place. D puts the instruction on Claude's side of the conversation, where it is read as something Claude already said, not as a rule it follows.</details>
       
+      <p><strong>Q2.6</strong> A developer sees that a current model's <abbr title="Identifier: a value that names one record or thing.">ID</abbr> has no date suffix, and assumes it is an alias that silently moves to newer versions. What is accurate for models released after Claude 4.6?<br />
+      A. It is an alias that points to the newest snapshot of its minor version<br />
+      B. It is the canonical <abbr title="Identifier: a value that names one record or thing.">ID</abbr> of one fixed snapshot. An updated model ships under a new <abbr title="Identifier: a value that names one record or thing.">ID</abbr>, and the old <abbr title="Identifier: a value that names one record or thing.">ID</abbr> still has its own retirement schedule<br />
+      C. It never retires, because canonical <abbr title="Identifiers: values that name one record or thing each.">IDs</abbr> are permanent<br />
+      D. It always points to the latest model of its tier</p>
+      <details><summary>Answer</summary>B. Dateless <abbr title="Identifiers: values that name one record or thing each.">IDs</abbr> from 4.6 on name a single fixed snapshot, and Anthropic does not change the weights behind an <abbr title="Identifier: a value that names one record or thing.">ID</abbr> (R115, checked 11 Dec 2026). A describes the short aliases of the 4.5 models. C is wrong because every <abbr title="Identifier: a value that names one record or thing.">ID</abbr>, dated or dateless, has its own deprecation schedule, so track it. D is wrong because tier does not move an <abbr title="Identifier: a value that names one record or thing.">ID</abbr>. Serving changes can still cause small behavior differences, so keep an eval gate before any model switch.</details>
+      
       <h2 id="d3-claude-code">D3 · Claude Code</h2>
       <p><strong>Q3.1</strong> A team wants every developer's Claude Code session to follow the same test conventions. Where should the conventions go?<br />
       A. Each developer's user-level CLAUDE.md in their home folder<br />
@@ -196,6 +203,20 @@
       C. Only the input, because output is counted separately and never limited by the window<br />
       D. Everything except images and tool definitions, which are billed separately</p>
       <details><summary>Answer</summary>B. The window holds the whole conversation: everything sent plus the reply. `max_tokens` is a ceiling on the reply, not content, but the reply still needs room in the window. See R32 for how the two limits interact. A leaves out most of the input. C is wrong because output fills the same window. D is wrong because images and tool definitions are input tokens.</details>
+      
+      <p><strong>Q5.6</strong> A nightly job tags 3 million support tickets with one of 8 labels. On a test set the smallest and the largest tier are equally accurate, and nobody waits for the results. Which design fits best?<br />
+      A. The largest tier, for safety<br />
+      B. The smallest tier through the Batch <abbr title="Application Programming Interface: a defined contract that one program uses to call another.">API</abbr>, because it meets the quality bar at the lowest cost and the job is not latency-sensitive<br />
+      C. The middle tier, because it is the default<br />
+      D. A random mix of tiers to spread the load</p>
+      <details><summary>Answer</summary>B. Choose the cheapest tier that passes your own test, and batch the work when no one waits. A pays for quality the test shows is not needed. C picks by habit, not evidence. D adds inconsistency and no benefit.</details>
+      
+      <p><strong>Q5.7</strong> An app answers hard planning questions, and a wrong answer costs hours of rework. Which approach fits best?<br />
+      A. Use the highest effort and fast mode on every request<br />
+      B. Test on your own cases first. Raise effort only if lower effort fails the checks, and use fast mode only where a person is waiting for the answer<br />
+      C. Turn thinking off to save tokens<br />
+      D. Use fast mode to get better answers</p>
+      <details><summary>Answer</summary>B. Effort and fast mode both cost more, so buy them where evidence shows they pay off. Fast mode buys speed at a higher price per token. It does not improve quality, which rules out D. A pays for both everywhere. C removes reasoning from the task that needs it most.</details>
       
       <h2 id="d6-prompt-and-context-engineering">D6 · Prompt and context engineering</h2>
       <p><strong>Q6.1</strong> A classifier often confuses "billing dispute" with "refund request". Which change is most likely to help?<br />

@@ -79,6 +79,14 @@ D. As an assistant message at the start of `messages`
 
 <details><summary>Answer</summary>A. The system prompt is its own request field, next to `messages`. B does not work as the first entry, because roles in `messages` are `user` and `assistant`. C can appear to work, but it mixes your standing instructions with the user's turn and is not the designed place. D puts the instruction on Claude's side of the conversation, where it is read as something Claude already said, not as a rule it follows.</details>
 
+**Q2.6** A developer sees that a current model's ID has no date suffix, and assumes it is an alias that silently moves to newer versions. What is accurate for models released after Claude 4.6?
+A. It is an alias that points to the newest snapshot of its minor version
+B. It is the canonical ID of one fixed snapshot. An updated model ships under a new ID, and the old ID still has its own retirement schedule
+C. It never retires, because canonical IDs are permanent
+D. It always points to the latest model of its tier
+
+<details><summary>Answer</summary>B. Dateless IDs from 4.6 on name a single fixed snapshot, and Anthropic does not change the weights behind an ID (R115, checked 11 Dec 2026). A describes the short aliases of the 4.5 models. C is wrong because every ID, dated or dateless, has its own deprecation schedule, so track it. D is wrong because tier does not move an ID. Serving changes can still cause small behavior differences, so keep an eval gate before any model switch.</details>
+
 ## D3 · Claude Code
 
 **Q3.1** A team wants every developer's Claude Code session to follow the same test conventions. Where should the conventions go?
@@ -180,6 +188,22 @@ C. Only the input, because output is counted separately and never limited by the
 D. Everything except images and tool definitions, which are billed separately
 
 <details><summary>Answer</summary>B. The window holds the whole conversation: everything sent plus the reply. `max_tokens` is a ceiling on the reply, not content, but the reply still needs room in the window. See R32 for how the two limits interact. A leaves out most of the input. C is wrong because output fills the same window. D is wrong because images and tool definitions are input tokens.</details>
+
+**Q5.6** A nightly job tags 3 million support tickets with one of 8 labels. On a test set the smallest and the largest tier are equally accurate, and nobody waits for the results. Which design fits best?
+A. The largest tier, for safety
+B. The smallest tier through the Batch API, because it meets the quality bar at the lowest cost and the job is not latency-sensitive
+C. The middle tier, because it is the default
+D. A random mix of tiers to spread the load
+
+<details><summary>Answer</summary>B. Choose the cheapest tier that passes your own test, and batch the work when no one waits. A pays for quality the test shows is not needed. C picks by habit, not evidence. D adds inconsistency and no benefit.</details>
+
+**Q5.7** An app answers hard planning questions, and a wrong answer costs hours of rework. Which approach fits best?
+A. Use the highest effort and fast mode on every request
+B. Test on your own cases first. Raise effort only if lower effort fails the checks, and use fast mode only where a person is waiting for the answer
+C. Turn thinking off to save tokens
+D. Use fast mode to get better answers
+
+<details><summary>Answer</summary>B. Effort and fast mode both cost more, so buy them where evidence shows they pay off. Fast mode buys speed at a higher price per token. It does not improve quality, which rules out D. A pays for both everywhere. C removes reasoning from the task that needs it most.</details>
 
 ## D6 · Prompt and context engineering
 
