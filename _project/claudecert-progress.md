@@ -18,7 +18,9 @@ Short hand-off file. Read it at the start of a ClaudeCert study session. Update 
 
 ## Crunch plan (set 11 Dec, 13 days to the exam)
 
-One session of about 90 minutes a day: build or read 60 min with a script Claude supplies and runs, then 20 min Drill. Weights: D2 33.1, D5 16.8, D1 14.7, D6 11.0, D8 10.6, D7 8.1, D3 3.1, D4 2.6. Skip: rest days, Also bullets, optional courses, the Day 9 vision build.
+This is a personal route through the site for the next two weeks. The site itself stays the full 28-day course: no day, bullet or date was removed or changed (Prash, 11 Dec: he may push the exam date again). Do not edit the site to match this plan.
+
+One session of about 90 minutes a day: build or read 60 min with a script Claude supplies and runs, then 20 min Drill. Weights: D2 33.1, D5 16.8, D1 14.7, D6 11.0, D8 10.6, D7 8.1, D3 3.1, D4 2.6. For him only, this fortnight, skip: rest days, Also bullets, optional courses, the Day 9 vision build.
 
 | Date | Plan day | Domains |
 |---|---|---|
