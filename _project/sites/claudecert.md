@@ -68,6 +68,7 @@ My employer is a Claude Partner Network member, so I can sit the exam. I have lo
 | My employer's tier | Secondary sources only. Confirm by a $0 fee at checkout | Not confirmed |
 | Practice exam retired | R11 [S] | 14 Oct 2026 |
 | Course lengths | Claude Academy and Partner Academy pages | 20 Oct 2026 |
+| Anthropic moved its public Skilljar site (anthropic.skilljar.com) to Claude Academy. Partner Academy links still load. The Developer path opens R98 on Claude Academy | Page source of both sites, academy.claude.com sitemap | 12 Dec 2026 |
 | Extended thinking page marked legacy; adaptive thinking is the default on current models | R30 | 22 Oct 2026 |
 
 Re-check the exam guide in the week before the exam. If its version changes, redo the coverage audit.

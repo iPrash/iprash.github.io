@@ -69,7 +69,7 @@ Anthropic's own courses are the baseline. Two Anthropic sources set the Learn st
 | [R105](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration) Claude Code, MCP & Integration | Prep course | 142 min | 20 to 22 | Required |
 | [R106](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security) Production Engineering, Evals & Security | Prep course | 211 min | 23, 24 | Required |
 | [R107](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution) Accelerators & IP Contribution | Prep course | 155 min | 27 | Optional: the platform-choice section |
-| [R98](https://anthropic-partners.skilljar.com/path/claude-developer/ai-capabilities-and-limitations) AI capabilities and limitations | Developer path | 3.5 h | 6, 9, 10, 13, 14 | Required |
+| [R98](https://academy.claude.com/courses/ai-capabilities-and-limitations) AI capabilities and limitations | Developer path, opens on Claude Academy | 3.5 h | 6, 9, 10, 13, 14 | Required |
 | [R99](https://anthropic-partners.skilljar.com/path/claude-developer/ai-fluency-for-builders) AI Fluency for builders | Developer path | 3 h | 27 | Optional |
 | [R100](https://anthropic-partners.skilljar.com/path/claude-developer/claude-platform-model-foundations) Claude Platform & Model Foundations | Developer path | 59 min | 7 | Required |
 | [R101](https://anthropic-partners.skilljar.com/path/claude-developer/claude-platform-101) Claude Platform 101 | Developer path | 1.5 h | 4, 7, 15, 18 | Required |
@@ -145,7 +145,7 @@ Monday 19 October · Dev D5 LLM fundamentals (5.2%)
 
 **Learn · 95 min**
 
-- [ ] D6: [R98](https://anthropic-partners.skilljar.com/path/claude-developer/ai-capabilities-and-limitations) AI capabilities and limitations: the opening lessons, then the Next Token Prediction section and its exercise.
+- [ ] D6: [R98](https://academy.claude.com/courses/ai-capabilities-and-limitations) AI capabilities and limitations: the opening lessons, then the Next Token Prediction section and its exercise.
 
 **Also**
 
@@ -189,7 +189,7 @@ Tuesday 20 October · Dev D5 model selection (2.7%), LLM fundamentals
 **Also**
 
 - [ ] D7: [R101](https://anthropic-partners.skilljar.com/path/claude-developer/claude-platform-101), the lesson on choosing the right model.
-- [ ] D7: [R111](https://academy.claude.com/tutorials/choosing-the-right-claude-model) tutorial.
+- [ ] D7: [R111](https://academy.claude.com/tutorials/choosing-a-claude-model-for-work) tutorial.
 
 **Reference**
 
@@ -268,7 +268,7 @@ Thursday 22 October · Dev D2 API mechanics, application design (8.6%)
 **Learn · 75 min**
 
 - [ ] D9: [R17](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api), section Features of Claude: Image support, PDF support, Citations, and Code execution and the Files API.
-- [ ] D9: Then [R98](https://anthropic-partners.skilljar.com/path/claude-developer/ai-capabilities-and-limitations), the Working Memory section and its exercise.
+- [ ] D9: Then [R98](https://academy.claude.com/courses/ai-capabilities-and-limitations), the Working Memory section and its exercise.
 
 **Reference**
 
@@ -303,7 +303,7 @@ Friday 23 October · Dev D5 cost and token management (2.8%)
 **Learn · 70 min**
 
 - [ ] D10: [R17](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api), section Features of Claude: Extended thinking and the three prompt caching lessons.
-- [ ] D10: Then [R98](https://anthropic-partners.skilljar.com/path/claude-developer/ai-capabilities-and-limitations), the Knowledge section and its exercise.
+- [ ] D10: Then [R98](https://academy.claude.com/courses/ai-capabilities-and-limitations), the Knowledge section and its exercise.
 
 **Reference**
 
@@ -369,7 +369,7 @@ Monday 26 October · Dev D6 prompt engineering (4.6%)
 **Learn · 75 min**
 
 - [ ] D13: [R104](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use), first segment.
-- [ ] D13: Then [R98](https://anthropic-partners.skilljar.com/path/claude-developer/ai-capabilities-and-limitations), the Steerability section and its exercise.
+- [ ] D13: Then [R98](https://academy.claude.com/courses/ai-capabilities-and-limitations), the Steerability section and its exercise.
 
 **Also**
 
@@ -407,7 +407,7 @@ Tuesday 27 October · Dev D6 output handling (2.6%)
 **Learn · 90 min**
 
 - [ ] D14: [R104](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use), second segment.
-- [ ] D14: Then [R98](https://anthropic-partners.skilljar.com/path/claude-developer/ai-capabilities-and-limitations), the last section, Putting it all together, and the course quiz.
+- [ ] D14: Then [R98](https://academy.claude.com/courses/ai-capabilities-and-limitations), the last section, Putting it all together, and the course quiz.
 
 **Also**
 

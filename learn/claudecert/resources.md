@@ -1,7 +1,7 @@
 # Resources
 ## Every link the daily plan uses, numbered so a day can say "R24"
 
-All links were opened on 14 October 2026. Official Anthropic sources come first.
+All links were opened on 14 October 2026. The Skilljar and Academy links were checked again on 12 December 2026. Official Anthropic sources come first.
 
 Anthropic's own courses are the baseline for this site. Each day's Learn step names one. Docs pages are reference during builds. Third-party material appears only where Anthropic has nothing on the topic.
 
@@ -9,8 +9,8 @@ Two Anthropic training sites appear below. Both run on the Skilljar platform and
 
 | Site | What it is | Who can use it |
 |---|---|---|
-| [Anthropic Partner Academy](https://anthropic-partners.skilljar.com/) | Training for staff at Claude Partner Network firms. It holds the Developer exam prep course (R12, R103 to R107), the Claude Developer path (R97, R100, R18, R19, R91, R92, R98, R99, R101, R102), the certification registration links, exam guides and partner webinars | Partner staff only. Sign in with a company email on the partner's domain (R7) |
-| [Claude Academy](https://academy.claude.com/) | Anthropic's public course and tutorial catalog: API, Claude Platform, Claude Code, MCP, Skills, Subagents and AI Fluency (R17, R20 to R22, R108 to R113). The Developer path courses also exist here, but the plan links the Partner Academy copy so progress counts for my organisation. Its older address, anthropic.skilljar.com, still works | Anyone. Free |
+| [Anthropic Partner Academy](https://anthropic-partners.skilljar.com/) | Training for staff at Claude Partner Network firms. It holds the Developer exam prep course (R12, R103 to R107), the Claude Developer path (R97, R100, R18, R19, R91, R92, R99, R101, R102; the path opens R98 on Claude Academy), the certification registration links, exam guides and partner webinars | Partner staff only. Sign in with a company email on the partner's domain (R7) |
+| [Claude Academy](https://academy.claude.com/) | Anthropic's public course and tutorial catalog: API, Claude Platform, Claude Code, MCP, Skills, Subagents and AI Fluency (R17, R20 to R22, R98, R108 to R113). Most Developer path courses also exist here, but the plan links the Partner Academy copy so progress counts for my organisation. R98 is the exception: the path itself opens it here. The older address, anthropic.skilljar.com, now redirects to this site | Anyone. Free |
 
 The [Claude Partner Network](https://www.anthropic.com/news/claude-partner-network) is Anthropic's program for consulting and services firms. Partner tier sets the exam discount (R6).
 
@@ -52,7 +52,7 @@ Policy since 20 October 2026: the prep course (R12) and every course in the Clau
 
 ## Claude Academy (public, free)
 
-Every course with a Partner Academy copy links there, because that records my progress for my organisation. R18, R19, R98, R99, R101 and R102 open the Claude Developer path copy (R97), and so do R91 and R92. R17, R20, R21 and R22 open the Partner Academy catalog copy. R17 is listed there as Building with the Claude API, at a different address. Checked 28 October 2026. Only R108 and the tutorials (R109 to R113) have no Partner Academy copy, so they stay on Claude Academy. The Developer path itself links R111 to Claude Academy.
+Every course with a Partner Academy copy links there, because that records my progress for my organisation. R18, R19, R99, R101 and R102 open the Claude Developer path copy (R97), and so do R91 and R92. Since December 2026 the path itself opens R98 on Claude Academy, so R98 links there. R17, R20, R21 and R22 open the Partner Academy catalog copy. R17 is listed there as Building with the Claude API, at a different address. Checked 28 October 2026, and again on 12 December 2026: every other Partner Academy link loads and none redirects. Only R108 and the tutorials (R109 to R113) have no Partner Academy copy, so they stay on Claude Academy. The Developer path itself links R111 to Claude Academy. R111 now lives at a new address, and the old one redirects to it.
 
 | # | Resource | Use |
 |---|---|---|
@@ -62,7 +62,7 @@ Every course with a Partner Academy copy links there, because that records my pr
 | R20 | [Model Context Protocol: Advanced Topics](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics) | 11 lessons, 1.5 h. Day 21, optional: the transport lessons |
 | R21 | [Claude 101](https://anthropic-partners.skilljar.com/claude-101) | Skip |
 | R22 | [AI Fluency: Framework & Foundations](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations) | Skip. R99 replaces it |
-| R98 | [AI capabilities and limitations](https://anthropic-partners.skilljar.com/path/claude-developer/ai-capabilities-and-limitations) | 13 lessons, 3.5 h, with exercises. In the Developer path. Days 6, 9, 10, 13 and 14 |
+| R98 | [AI capabilities and limitations](https://academy.claude.com/courses/ai-capabilities-and-limitations) | 13 lessons, 3.5 h, with exercises. In the Developer path, opened on Claude Academy. Days 6, 9, 10, 13 and 14 |
 | R99 | [AI Fluency for builders](https://anthropic-partners.skilljar.com/path/claude-developer/ai-fluency-for-builders) | 9 lessons, 3 h. In the Developer path. Day 27, optional before the exam |
 | R101 | [Claude Platform 101](https://anthropic-partners.skilljar.com/path/claude-developer/claude-platform-101) | 13 lessons, 1.5 h. In the Developer path. Days 4, 7, 15 and 18 |
 | R102 | [Claude Code 101](https://anthropic-partners.skilljar.com/path/claude-developer/claude-code-101) | 12 lessons, 1.5 h. In the Developer path. Day 22 |
@@ -219,7 +219,7 @@ Short official tutorials, checked 20 October 2026. Use them as quick refreshers.
 |---|---|---|---|
 | R109 | [Tokens: why some inputs cost more than others](https://academy.claude.com/tutorials/tokens-and-embeddings) | 15 min | Day 6 |
 | R110 | [How context affects Claude's performance and cost](https://academy.claude.com/tutorials/parametric-memory-and-context) | 20 min | Day 6 |
-| R111 | [Choosing the right Claude model](https://academy.claude.com/tutorials/choosing-the-right-claude-model) | Short | Day 7 |
+| R111 | [Choosing the right Claude model](https://academy.claude.com/tutorials/choosing-a-claude-model-for-work) | Short | Day 7 |
 | R112 | [What is Claude Managed Agents?](https://academy.claude.com/tutorials/what-is-claude-managed-agents) | 4 min | Day 18 |
 | R113 | [What are skills?](https://academy.claude.com/tutorials/what-are-skills) and its series: [creating your first skill](https://academy.claude.com/tutorials/creating-your-first-skill), [configuration and multi-file skills](https://academy.claude.com/tutorials/configuration-and-multi-file-skills), [troubleshooting](https://academy.claude.com/tutorials/troubleshooting-skills), [sharing](https://academy.claude.com/tutorials/sharing-skills) | 5 × 3 to 4 min | Day 22 |
 
